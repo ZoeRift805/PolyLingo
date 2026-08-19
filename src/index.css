@@ -1,0 +1,146 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,600&family=Sora:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-deep: #0b0720;
+  --bg-mid: #1b1230;
+  --accent: #f97316;
+  --accent-soft: rgba(249, 115, 22, 0.18);
+}
+
+html, body, #root {
+  min-height: 100%;
+}
+
+body {
+  font-family: 'Sora', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: radial-gradient(1200px 600px at 10% -10%, rgba(76, 29, 149, 0.55), transparent 60%),
+              radial-gradient(900px 500px at 100% 0%, rgba(30, 58, 138, 0.5), transparent 55%),
+              linear-gradient(180deg, #0b0720 0%, #141233 60%, #0b0720 100%);
+  color: #fdf6ec;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 玻璃拟态卡片 */
+.glass {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.glass-light {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+}
+
+/* 渐变按钮 */
+.btn-gradient {
+  background: linear-gradient(135deg, #1e3a8a 0%, #4c1d95 55%, #f97316 160%);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.btn-gradient:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 45px -15px rgba(249, 115, 22, 0.55), 0 10px 30px -10px rgba(79, 70, 229, 0.45);
+  filter: saturate(1.1);
+}
+
+/* 文字渐变 */
+.text-gradient {
+  background: linear-gradient(135deg, #fdf6ec 0%, #f97316 60%, #fcd34d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-blue {
+  background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 70%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* 3D 翻转闪卡 */
+.flip-scene { perspective: 1600px; }
+.flip-card {
+  position: relative;
+  width: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.flip-card.is-flipped { transform: rotateY(180deg); }
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip-back { transform: rotateY(180deg); }
+
+/* 徽章光泽 */
+.badge-shine {
+  background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.35), transparent 40%),
+              radial-gradient(circle at 70% 80%, rgba(251, 191, 36, 0.2), transparent 55%);
+}
+
+/* 热力图 */
+.heat-0 { background: rgba(255, 255, 255, 0.05); }
+.heat-1 { background: rgba(96, 165, 250, 0.35); }
+.heat-2 { background: rgba(139, 92, 246, 0.55); }
+.heat-3 { background: rgba(249, 115, 22, 0.75); }
+.heat-4 { background: linear-gradient(135deg, #f97316, #fbbf24); }
+
+/* 自定义滚动条 */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #1e3a8a, #4c1d95);
+  border-radius: 999px;
+}
+
+/* 浮动装饰点 */
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(60px);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* 输入框通用样式 */
+.field {
+  width: 100%;
+  border-radius: 14px;
+  padding: 0.9rem 1.1rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fdf6ec;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.field::placeholder { color: rgba(253, 246, 236, 0.45); }
+.field:focus {
+  border-color: rgba(249, 115, 22, 0.6);
+  background: rgba(255, 255, 255, 0.09);
+  box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.15);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.8rem;
+}
+
+/* 隐藏默认细节 disclosure 箭头 */
+details > summary { list-style: none; cursor: pointer; }
+details > summary::-webkit-details-marker { display: none; }
